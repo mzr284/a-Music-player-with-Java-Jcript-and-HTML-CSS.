@@ -1,18 +1,18 @@
 let musics = [
     {
-        name:'sound od wiolon and sea',
+        name:'sound of wiolon and sea',
         cover: 'images/sea.jpg',
         audio: new Audio('./musics/sea.mp3')
     },
     {
-        name:'sound od wiolon and sea',
-        cover: 'images/sea.jpg',
-        audio: new Audio('./musics/sea.mp3')
+        name:'sound of birds in jungle',
+        cover: 'images/jungle.jpg',
+        audio: new Audio('./musics/jungle2.mp3')
     },
     {
-        name:'sound od wiolon and sea',
-        cover: 'images/sea.jpg',
-        audio: new Audio('./musics/sea.mp3')
+        name:'sound of river and flute',
+        cover: 'images/river.jpg',
+        audio: new Audio('./musics/rood.mp3')
     }
 ]
 
@@ -53,6 +53,30 @@ stop.addEventListener('click', ()=>{
     }
 })
 
+next.addEventListener('click', ()=>{
+    changeMusic('next')
+})
 
+back.addEventListener('click', ()=>{
+    changeMusic('before')
+})
 
-
+function changeMusic(state){
+    audio.pause()
+    range.value = 0
+    stop.classList = 'fas fa-play'
+    image.style.animationPlayState = 'paused'
+    audio.currentTime = 0
+    if(state=='next'){
+        currentMusic = (currentMusic + 1) % 3
+    }else{
+        if(currentMusic == 0){
+            currentMusic = 2
+        }else{
+            currentMusic -= 1
+        }
+    }
+    audio = musics[currentMusic].audio
+    image.src = musics[currentMusic].cover
+    title.innerText = musics[currentMusic].name
+}
